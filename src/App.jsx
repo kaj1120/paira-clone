@@ -21,13 +21,13 @@ function AppContent() {
   const isProfilePage = location.pathname.startsWith('/profile');
   const isRequestDetailPage = location.pathname.startsWith('/request/');
   const isAIPage = location.pathname === '/ai';
-  const activeTab = isAIPage ? 'ai' : (isProfilePage ? 'people' : (isRequestDetailPage ? 'request' : (location.pathname === '/requests' ? 'request' : 'people')));
+  const activeTab = isAIPage ? 'ai' : (isProfilePage ? 'people' : (isRequestDetailPage ? 'request' : (location.pathname === '/people' ? 'people' : 'request')));
 
   const handleTabChange = (tab) => {
     if (tab === 'people') {
-      navigate('/');
+      navigate('/people');
     } else if (tab === 'request') {
-      navigate('/requests');
+      navigate('/');
     } else if (tab === 'ai') {
       navigate('/ai');
     }
@@ -41,10 +41,10 @@ function AppContent() {
 
         switch(stepId) {
           case 'people':
-            navigate('/');
+            navigate('/people');
             break;
           case 'request':
-            navigate('/requests');
+            navigate('/');
             break;
           case 'ai':
             navigate('/ai');
@@ -88,8 +88,8 @@ function AppContent() {
         <MobileFrame activeTab={activeTab} onTabChange={handleTabChange}>
           <AnimatePresence mode="wait" initial={false}>
             <Routes location={location} key={location.pathname}>
-              <Route path="/" element={<PeoplePage />} />
-              <Route path="/requests" element={<RequestPage />} />
+              <Route path="/" element={<RequestPage />} />
+              <Route path="/people" element={<PeoplePage />} />
               <Route path="/profile/:id" element={<ProfileDetailPage />} />
               <Route path="/request/:id" element={<RequestDetailPage />} />
               <Route path="/ai" element={<AIChatPage />} />
